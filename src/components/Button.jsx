@@ -1,4 +1,4 @@
-import "./styles/components/button.css";
+import "../styles/components/button.css";
 
 export default function Button({ label, onClick }) {
   return (

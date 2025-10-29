@@ -1,14 +1,18 @@
 import "./styles/index.css";
-import Button from "./components/Button";
+import StartPage from "./pages/StartPage";
+import QuizPage from "./pages/QuizPage";
+import ResultPage from "./pages/ResultPage";
+import { useState } from "react";
+
+const [currentPage, setCurrentPage] = useState("StartPage");
 
 export default function App() {
   return (
     <div>
       <h1>Hello React</h1>
-      <Button label="Click me" onClick={() => alert("Button clicked!")} />
-      <button style={{ background: "red", color: "white", padding: "10px" }}>
-        Test Button
-      </button>
+      {currentPage === "StartPage" && <StartPage />}
+      {currentPage === "QuizPage" && <QuizPage />}
+      {currentPage === "ResultPage" && <ResultPage />}
     </div>
   );
 }
