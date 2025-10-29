@@ -13,6 +13,7 @@ function getApiBaseUrl() {
 }
 
 export function shuffleArray(items) {
+  // Shuffle for unbiased randomization
   const array = [...items];
   for (let i = array.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -27,9 +28,10 @@ export function decodeHtml(htmlString) {
 
 export async function fetchQuestions({
   amount = 5,
-  difficulty = "medium",
+  difficulty = "easy",
   type = "multiple",
 } = {}) {
+  // Build request URL using configured or default base
   const base = getApiBaseUrl();
   const url = `${base}?amount=${encodeURIComponent(
     amount
@@ -53,6 +55,7 @@ export async function fetchQuestions({
     const incorrect = q.incorrect_answers.map(decodeHtml);
     const options = shuffleArray([correct, ...incorrect]);
     return {
+      // Local unique id for selections
       id: `${Date.now()}_${idx}`,
       category: q.category,
       difficulty: q.difficulty,

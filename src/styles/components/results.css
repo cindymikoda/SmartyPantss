@@ -33,3 +33,11 @@
   border: 2px solid var(--color-wrong-highlight);
   color: var(--color-wrong-highlight);
 }
+
+.check-answers {
+  margin-block: 5px;
+}
+
+.final-result {
+  margin-bottom: 10px;
+}

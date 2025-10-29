@@ -9,6 +9,7 @@ export default function QuizPage({
   onSubmit,
   loading,
 }) {
+  // All questions must have a selected answer before submission
   const allAnswered =
     questions.length > 0 && questions.every((q) => selectedAnswers[q.id]);
 
@@ -42,6 +43,7 @@ export default function QuizPage({
           <Button
             label={allAnswered ? "Submit" : "Select answers to continue"}
             onClick={onSubmit}
+            disabled={!allAnswered}
           />
         </div>
       )}

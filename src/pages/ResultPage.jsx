@@ -1,5 +1,4 @@
 import Button from "../components/Button";
-import Confetti from "../components/Confetti";
 import "../styles/components/results.css";
 
 export default function ResultPage({
@@ -8,16 +7,12 @@ export default function ResultPage({
   questions,
   selectedAnswers,
   onPlayAgain,
+  onConsolationConfetti,
 }) {
   return (
     <div className="result-page">
-      <Confetti isVisible={score === total && total > 0} />
-      <h1>Quiz Result</h1>
-      <p>
-        You scored {score} out of {total}!
-      </p>
-
-      <div style={{ marginTop: 24 }}>
+      {/* Review of all questions with answer highlighting */}
+      <div className="check-answers">
         {questions?.map((q) => (
           <div key={q.id} className="result-item">
             <h3 className="result-question-title">{q.question}</h3>
@@ -45,8 +40,18 @@ export default function ResultPage({
         ))}
       </div>
 
-      <div style={{ marginTop: 24 }}>
-        <Button label="Play Again" onClick={onPlayAgain} />
+      <div className="final-result">
+        <h1>Quiz Result</h1>
+        <p>
+          You scored {score} out of {total}!
+        </p>
+        <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
+          <Button label="Play Again" onClick={onPlayAgain} />
+          <Button
+            label="Consolation Confetti"
+            onClick={onConsolationConfetti}
+          />
+        </div>
       </div>
     </div>
   );

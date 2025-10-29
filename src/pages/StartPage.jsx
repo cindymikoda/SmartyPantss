@@ -8,7 +8,12 @@ export default function StartPage({ onStart, loading, error }) {
       <p>Are you a real smarty pants?</p>
       <p>Test your knowledge and see if you can score 5 out of 5!</p>
       {error && <p style={{ color: "red" }}>{error}</p>}
-      <Button label={loading ? "Loading..." : "Start Quiz"} onClick={onStart} />
+      {/* Disable start while we fetch questions */}
+      <Button
+        label={loading ? "Loading..." : "Start Quiz"}
+        onClick={onStart}
+        disabled={loading}
+      />
     </div>
   );
 }

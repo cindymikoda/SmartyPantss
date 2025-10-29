@@ -1,3 +1,5 @@
+import "../styles/components/spinner.css";
+
 export default function LoadingSpinner() {
   return (
     <div className="loading-spinner">

@@ -56,6 +56,8 @@ body {
   border-radius: 35px;
   background-color: #7caadc;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1; /* keep above background confetti */
 }
 
 .start-page > h1 {
@@ -78,7 +80,6 @@ body {
   font-size: 40px;
 }
 .result-page > p {
-  margin-top: 5px;
-  margin-bottom: 0px;
+  margin-block: 0px;
   color: var(--color-neutral-text);
 }

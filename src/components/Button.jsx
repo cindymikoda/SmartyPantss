@@ -1,8 +1,14 @@
 import "../styles/components/button.css";
 
-export default function Button({ label, onClick }) {
+// Generic button with optional disabled state
+export default function Button({ label, onClick, disabled = false }) {
   return (
-    <button className="button" onClick={onClick}>
+    <button
+      className="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-disabled={disabled}
+    >
       {label}
     </button>
   );
