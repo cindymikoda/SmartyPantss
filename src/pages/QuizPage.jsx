@@ -1,17 +1,50 @@
-/* TODO: Create button component and use it here */
+import Button from "../components/Button";
+import LoadingSpinner from "../components/LoadingSpinner";
+import "../styles/components/quiz.css";
 
-export default function QuizPage() {
+export default function QuizPage({
+  questions,
+  selectedAnswers,
+  onSelectAnswer,
+  onSubmit,
+  loading,
+}) {
+  const allAnswered =
+    questions.length > 0 && questions.every((q) => selectedAnswers[q.id]);
+
   return (
     <div className="quiz-page">
-      <div className="question">
-        <h3>What is the capital of France?</h3>
-      </div>
-      <div className="answers">
-        <button>Answer 1</button>
-        <button>Answer 2</button>
-        <button>Answer 3</button>
-        <button>Answer 4</button>
-      </div>
+      {loading && <LoadingSpinner />}
+      {!loading &&
+        questions.map((q) => (
+          <div key={q.id} className="quiz-question">
+            <h3 className="quiz-question-title">{q.question}</h3>
+            <div className="quiz-answers">
+              {q.options.map((opt) => {
+                const isSelected = selectedAnswers[q.id] === opt;
+                return (
+                  <button
+                    key={opt}
+                    onClick={() => onSelectAnswer(q.id, opt)}
+                    className={`quiz-answer-button${
+                      isSelected ? " selected" : ""
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      {!loading && questions.length > 0 && (
+        <div className="quiz-submit" style={{ marginTop: 24 }}>
+          <Button
+            label={allAnswered ? "Submit" : "Select answers to continue"}
+            onClick={onSubmit}
+          />
+        </div>
+      )}
     </div>
   );
 }

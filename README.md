@@ -14,3 +14,18 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Quiz API (OpenTDB)
+
+- The app fetches 5 multiple-choice questions from OpenTDB using `src/lib/opentdb.js`.
+- Answers are decoded (HTML entities) and shuffled before display.
+- You can override the API base URL with a Vite env var:
+
+```
+VITE_TRIVIA_API_URL=https://opentdb.com/api.php
+```
+
+Notes:
+
+- Vite embeds env vars at build time; do not store secrets here. OpenTDB in this setup requires no API key.
+- For deployments, set `VITE_TRIVIA_API_URL` in your hosting provider's build environment if you need a custom proxy/base URL.

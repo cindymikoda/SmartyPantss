@@ -1,0 +1,30 @@
+.quiz-question {
+  margin-bottom: var(--gap-2);
+}
+
+.quiz-question-title {
+  margin-bottom: var(--gap-2);
+}
+
+.quiz-answers {
+  display: flex;
+  gap: var(--gap-2);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.quiz-answer-button {
+  font-family: inherit;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-neutral-border);
+  background: var(--color-neutral-border);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quiz-answer-button.selected {
+  border: 2px solid var(--color-highlight);
+  background: var(--color-selected-bg);
+}

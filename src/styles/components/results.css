@@ -1,0 +1,35 @@
+.result-item {
+  margin-bottom: 20px;
+}
+
+.result-question-title {
+  margin-bottom: var(--gap-2);
+}
+
+.result-options {
+  display: flex;
+  gap: var(--gap-2);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.result-badge {
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  border: 2px solid var(--color-neutral-border);
+  background: var(--color-neutral-border);
+  color: var(--color-primary);
+}
+
+.result-badge.correct {
+  background: var(--color-correct-bg);
+  border: 2px solid var(--color-correct-highlight);
+  color: var(--color-correct-highlight);
+}
+
+.result-badge.wrong-selected {
+  background: var(--color-wrong-bg);
+  border: 2px solid var(--color-wrong-highlight);
+  color: var(--color-wrong-highlight);
+}

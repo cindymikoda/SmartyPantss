@@ -2,6 +2,23 @@
 
 :root {
   font-family: "Arial", sans-serif;
+  --color-primary: #2c3d73;
+  --color-neutral-border: #eaebe5;
+  --color-neutral-text: #111827;
+  --color-selected-bg: #ecddef;
+  --color-title: #f49cc4;
+  --color-highlight: #ffd372;
+
+  --color-correct-bg: #dcfce7;
+  --color-correct-highlight: #6bb77b;
+
+  --color-wrong-bg: #fee2e2;
+  --color-wrong-highlight: #f15b42;
+
+  --radius-md: 30px;
+  --gap-2: 8px;
+  --font-sm: 13px;
+  --spinner-size: 16px;
 }
 
 body {
@@ -11,7 +28,57 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: darkslategrey;
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-neutral-border);
   text-align: center;
+}
+
+/* Ensure all elements calculate size including padding/border */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.start-page,
+.quiz-page,
+.result-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px;
+  width: 900px;
+  height: 700px;
+  min-width: 600px;
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 35px;
+  background-color: #7caadc;
+  box-sizing: border-box;
+}
+
+.start-page > h1 {
+  color: var(--color-title);
+  font-style: italic;
+  font-size: 70px;
+  margin-bottom: 5px;
+  /* Text outline */
+  -webkit-text-stroke: 7px var(--color-highlight);
+  paint-order: stroke fill;
+}
+
+.start-page > p {
+  margin-block: 5px;
+  font-weight: 700;
+}
+
+.result-page > h1 {
+  margin-bottom: 0px;
+  font-size: 40px;
+}
+.result-page > p {
+  margin-top: 5px;
+  margin-bottom: 0px;
+  color: var(--color-neutral-text);
 }
