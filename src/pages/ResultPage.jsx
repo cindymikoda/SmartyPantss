@@ -1,5 +1,4 @@
-/* TODO: Create button component and use it here
- *  TODO: Create separate styles for result page */
+/* TODO: Create button component and use it here */
 
 export default function ResultPage() {
   return (

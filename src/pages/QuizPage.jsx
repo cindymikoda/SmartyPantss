@@ -1,5 +1,4 @@
-/* TODO: Create button component and use it here
- *  TODO: Create separate styles for quiz page */
+/* TODO: Create button component and use it here */
 
 export default function QuizPage() {
   return (
